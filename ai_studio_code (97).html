@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIGA-PASS | Unbreakable Security</title>
+    <style>
+
+        :root {
+            --bg-color: #f4f3ee;
+            --surface-color: #ffffff;
+            --text-color: #000000;
+            --border-width: 3px;
+            --border-radius: 0px;
+            
+            /* Palette */
+            --c-yellow: #ffde59;
+            --c-orange: #ff914d;
+            --c-blue: #7ed6df;
+            --c-green: #badc58;
+            --c-pink: #ffadd2;
+            --c-purple: #c7aef5;
+            --c-red: #ff5e57;
+            
+            /* Dimensions */
+            --shadow-x: 5px;
+            --shadow-y: 5px;
+            --container-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .brutal-box {
+            border: var(--border-width) solid var(--text-color);
+            background-color: var(--surface-color);
+            box-shadow: var(--shadow-x) var(--shadow-y) 0px var(--text-color);
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .brutal-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            border: var(--border-width) solid var(--text-color);
+            background-color: var(--c-yellow);
+            box-shadow: 4px 4px 0px var(--text-color);
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .brutal-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--text-color);
+            background-color: #ffe680;
+        }
+
+        .brutal-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--text-color);
+        }
+
+        .brutal-btn.secondary { background-color: var(--surface-color); }
+        .brutal-btn.accent { background-color: var(--c-blue); }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            display: inline-block;
+            background: var(--c-purple);
+            border: 3px solid #000;
+            padding: 10px 20px;
+            box-shadow: 5px 5px 0 #000;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .float-anim { animation: float 4s ease-in-out infinite; }
+
+     
+        nav {
+            border-bottom: var(--border-width) solid var(--text-color);
+            background-color: var(--surface-color);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background-color: var(--text-color);
+            color: var(--surface-color);
+            padding: 5px 10px;
+            transform: rotate(-2deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            text-decoration-color: var(--c-orange);
+        }
+
+        @media(max-width: 768px) {
+            .nav-links { display: none; }
+        }
+
+      
+        .hero {
+            padding: 4rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            min-height: 85vh;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        h1 span {
+            background-color: var(--c-orange);
+            padding: 0 5px;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--c-blue);
+            padding-left: 15px;
+        }
+
+        .hero-tool {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .generator-card {
+            background-color: var(--surface-color);
+            border: var(--border-width) solid var(--text-color);
+            box-shadow: 10px 10px 0px var(--text-color);
+            padding: 2rem;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+        }
+
+        .gen-header {
+            text-align: center;
+            border-bottom: 3px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            background-color: var(--c-pink);
+            margin-left: -2rem;
+            margin-right: -2rem;
+            margin-top: -2rem;
+            padding-top: 1rem;
+        }
+
+        .display-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        #pass-display {
+            width: 100%;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 3px solid #000;
+            background: #eee;
+        }
+
+        .range-group {
+            background: #f4f3ee;
+            border: 3px solid #000;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        input[type=range] {
+            width: 100%;
+            height: 10px;
+            background: #fff;
+            border: 2px solid #000;
+            appearance: none;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--c-orange);
+            border: 2px solid #000;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .check-item label {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .check-item input {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #000;
+            margin-right: 8px;
+            background: #fff;
+            display: grid;
+            place-content: center;
+        }
+        
+        .check-item input::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            transform: scale(0);
+            background: #000;
+            transition: 0.1s;
+        }
+        
+        .check-item input:checked { background: var(--c-green); }
+        .check-item input:checked::before { transform: scale(1); }
+
+        @media(max-width: 900px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 2rem; }
+            .hero-text { margin-bottom: 2rem; }
+            .hero-sub { border-left: none; }
+            h1 { font-size: 2.5rem; }
+        }
+
+        .marquee-container {
+            border-top: var(--border-width) solid var(--text-color);
+            border-bottom: var(--border-width) solid var(--text-color);
+            background: var(--c-yellow);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 15px 0;
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-item { margin: 0 40px; }
+
+        .features { padding: 5rem 0; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card { padding: 2rem; position: relative; }
+        .card h3 { font-size: 1.5rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        .card-icon { width: 40px; height: 40px; border: 2px solid #000; display: grid; place-items: center; background: #fff; }
+
+        .bg-blue { background-color: var(--c-blue); }
+        .bg-green { background-color: var(--c-green); }
+        .bg-pink { background-color: var(--c-pink); }
+
+   
+        .security-section {
+            background-color: #000;
+            color: #fff;
+            padding: 5rem 0;
+            border-top: 3px solid #000;
+        }
+
+        .security-section .section-header h2 {
+            background: var(--c-red);
+            color: #000;
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border: 3px solid #fff;
+        }
+
+        .sec-box {
+            padding: 3rem;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .sec-box:nth-child(1), .sec-box:nth-child(4) { background: #111; }
+
+        .sec-box h3 {
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--c-yellow);
+        }
+
+        .sec-box p { opacity: 0.8; font-size: 0.95rem; }
+
+        .sec-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #fff;
+            color: #000;
+            font-weight: bold;
+            font-size: 0.8rem;
+            padding: 2px 6px;
+        }
+
+        @media(max-width: 768px) {
+            .security-grid { grid-template-columns: 1fr; }
+        }
+
+        .api-section {
+            padding: 5rem 0;
+            background-color: var(--c-blue);
+            border-top: 3px solid #000;
+        }
+
+        .api-section .section-header h2 { background: #fff; }
+
+        .docs-container {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .docs-text { flex: 1; min-width: 300px; }
+        .docs-text h3 { font-size: 2rem; margin-bottom: 1rem; text-transform: uppercase; }
+        .docs-text p { margin-bottom: 1.5rem; font-size: 1.1rem; }
+
+        .api-card {
+            background: #fff;
+            border: 3px solid #000;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 4px 4px 0 #000;
+        }
+        
+        .method { font-weight: 900; background: var(--c-orange); padding: 2px 5px; margin-right: 10px; }
+        .endpoint { font-family: 'Courier New', monospace; font-weight: bold; }
+
+        .terminal {
+            flex: 1;
+            min-width: 300px;
+            background: #222;
+            border: 3px solid #000;
+            padding: 0;
+            font-family: 'Courier New', monospace;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.5);
+            color: #fff;
+        }
+        
+        .terminal-header {
+            background: #333;
+            padding: 10px;
+            display: flex;
+            gap: 8px;
+            border-bottom: 2px solid #000;
+        }
+        
+        .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.5); }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        .code-content { padding: 20px; }
+        .code-line { margin-bottom: 8px; line-height: 1.4; font-size: 0.9rem; }
+        .comment { color: #6a6a6a; }
+        .keyword { color: #ffadd2; }
+        .string { color: #badc58; }
+        .cursor { display: inline-block; width: 10px; height: 18px; background: #badc58; animation: blink 1s infinite; vertical-align: middle; }
+        
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        footer {
+            background-color: var(--surface-color);
+            border-top: var(--border-width) solid var(--text-color);
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer-links a {
+            margin: 0 15px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            display: inline-block;
+            transition: color 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .footer-links a:hover {
+            border-bottom: 3px solid var(--c-orange);
+            color: var(--c-orange);
+        }
+        
+        .copy { margin-top: 20px; font-size: 0.9rem; font-weight: bold; }
+
+      
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 16px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            border: 2px solid #fff;
+            font-weight: bold;
+            box-shadow: 4px 4px 0 var(--c-green);
+        }
+        
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-inner">
+            <a href="#" class="logo">GIGA-PASS_</a>
+            <div class="nav-links">
+                <a href="#features">FEATURES</a>
+                <a href="#security">SECURITY</a>
+                <a href="#api">API DOCS</a>
+            </div>
+            <a href="#generator-anchor" class="brutal-btn">Start Now</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero container">
+        <div class="hero-text">
+            <h1>Stop Using <br><span>"password123"</span></h1>
+            <p class="hero-sub">Generate military-grade, chaos-infused passwords locally in your browser. No database. No tracking. Just pure entropy.</p>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="#generator-anchor" class="brutal-btn accent">Generate Now</a>
+                <a href="#security" class="brutal-btn secondary">Why Secure?</a>
+            </div>
+        </div>
+
+        <div class="hero-tool float-anim" id="generator-anchor">
+           
+            <div class="generator-card">
+                <div class="gen-header">PASSWORD_GEN_V2.0</div>
+                
+                <div class="display-group">
+                    <input type="text" id="pass-display" value="CLICK_GENERATE" readonly>
+                    <button class="brutal-btn" id="copy-btn">COPY</button>
+                </div>
+
+                <div class="controls">
+                    <div class="range-group">
+                        <div style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:5px;">
+                            <label>LENGTH</label>
+                            <span id="length-val">16</span>
+                        </div>
+                        <input type="range" id="length-slider" min="6" max="32" value="16">
+                    </div>
+
+                    <div class="checkbox-grid">
+                        <div class="check-item">
+                            <label><input type="checkbox" id="chk-upper" checked> A-Z UPPER</label>
+                        </div>
+                        <div class="check-item">
+                            <label><input type="checkbox" id="chk-lower" checked> a-z LOWER</label>
+                        </div>
+                        <div class="check-item">
+                            <label><input type="checkbox" id="chk-num" checked> 0-9 NUMS</label>
+                        </div>
+                        <div class="check-item">
+                            <label><input type="checkbox" id="chk-sym" checked> !@# SYMBOL</label>
+                        </div>
+                    </div>
+
+                    <button class="brutal-btn" style="width:100%;" id="gen-btn">GENERATE SECURE KEY</button>
+                </div>
+            </div>
+      
+        </div>
+    </header>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span class="marquee-item">UNHACKABLE •</span>
+            <span class="marquee-item">CLIENT-SIDE ONLY •</span>
+            <span class="marquee-item">CRYPTO.GETRANDOMVALUES •</span>
+            <span class="marquee-item">NO COOKIES •</span>
+            <span class="marquee-item">BLAZING FAST •</span>
+            <span class="marquee-item">UNHACKABLE •</span>
+            <span class="marquee-item">CLIENT-SIDE ONLY •</span>
+            <span class="marquee-item">CRYPTO.GETRANDOMVALUES •</span>
+            <span class="marquee-item">NO COOKIES •</span>
+            <span class="marquee-item">BLAZING FAST •</span>
+        </div>
+    </div>
+
+    <section id="features" class="features container">
+        <div class="section-header">
+            <h2>Why Use This?</h2>
+        </div>
+        
+        <div class="grid">
+            <div class="card brutal-box bg-blue">
+                <h3><div class="card-icon">⚡</div> Instant</h3>
+                <p>No loading spinners. No backend requests. We use JavaScript's Web Crypto API to generate keys instantly in your browser.</p>
+            </div>
+            <div class="card brutal-box bg-green">
+                <h3><div class="card-icon">🔒</div> Private</h3>
+                <p>Your passwords never leave your device. You can even disconnect your internet and this tool will still work perfectly.</p>
+            </div>
+            <div class="card brutal-box bg-pink">
+                <h3><div class="card-icon">⚙️</div> Custom</h3>
+                <p>Need 32 characters? Symbols only? No numbers? Full control over the entropy of your security keys.</p>
+            </div>
+        </div>
+    </section>
+
+  
+    <section id="security" class="security-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Security Protocol</h2>
+            </div>
+            <div class="security-grid">
+                <div class="sec-box">
+                    <span class="sec-badge">Tier 1</span>
+                    <h3>Client-Side Execution</h3>
+                    <p>Unlike other generators that process data on a server, GIGA-PASS runs 100% within your browser's memory. The password is created, displayed, and destroyed on your machine.</p>
+                </div>
+                <div class="sec-box">
+                    <span class="sec-badge">Tier 2</span>
+                    <h3>Entropy Source</h3>
+                    <p>We do not use `Math.random()`. We use the `window.crypto.getRandomValues()` API, which leverages your OS's entropy pool (mouse movements, thermal noise) for true unpredictability.</p>
+                </div>
+                <div class="sec-box">
+                    <span class="sec-badge">Tier 3</span>
+                    <h3>Zero Logging</h3>
+                    <p>No databases. No analytics. No cookies. Once you close this tab, the password generated is lost forever. We couldn't recover it even if we wanted to.</p>
+                </div>
+                <div class="sec-box">
+                    <span class="sec-badge">Tier 4</span>
+                    <h3>Open Audit</h3>
+                    <p>The code is right here. Right click > View Source. No hidden scripts, no external trackers, no malicious analytics. Pure HTML/CSS/JS.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section id="api" class="api-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Developer API</h2>
+            </div>
+            
+            <div class="docs-container">
+                <div class="docs-text">
+                    <h3>We don't have an API. <br>That's the point.</h3>
+                    <p>Sending passwords over an API is a security risk. However, you can use our logic in your own projects. Here is the open-source function we use:</p>
+                    
+                    <div class="api-card">
+                        <span class="method">JS</span> <span class="endpoint">window.crypto</span>
+                        <p style="margin-top:10px; font-size:0.9rem;">The Web Crypto API provides a cryptographic number generator.</p>
+                    </div>
+
+                    <a href="https://github.com/shubhamjh15" target="_blank" class="brutal-btn secondary">View Repo</a>
+                </div>
+
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <div class="code-content">
+                        <div class="code-line"><span class="comment">// The core logic behind GIGA-PASS</span></div>
+                        <div class="code-line"><span class="keyword">function</span> generateSecure(length, charset) {</div>
+                        <div class="code-line">&nbsp;&nbsp;<span class="keyword">const</span> result = <span class="string">""</span>;</div>
+                        <div class="code-line">&nbsp;&nbsp;<span class="keyword">const</span> values = <span class="keyword">new</span> Uint32Array(length);</div>
+                        <div class="code-line">&nbsp;&nbsp;<span class="comment">// Cryptographically strong random values</span></div>
+                        <div class="code-line">&nbsp;&nbsp;window.crypto.getRandomValues(values);</div>
+                        <div class="code-line"></div>
+                        <div class="code-line">&nbsp;&nbsp;<span class="keyword">for</span> (<span class="keyword">let</span> i = 0; i < length; i++) {</div>
+                        <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;result += charset[values[i] % charset.length];</div>
+                        <div class="code-line">&nbsp;&nbsp;}</div>
+                        <div class="code-line">&nbsp;&nbsp;<span class="keyword">return</span> result;</div>
+                        <div class="code-line">}</div>
+                        <div class="code-line"><br><span class="cursor"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <footer>
+        <div class="container">
+            <h2 style="font-weight:900; font-size:2rem; margin-bottom:1rem;">GIGA-PASS_</h2>
+            <div class="footer-links">
+                <a href="https://github.com/shubhamjh15" target="_blank">Github</a>
+                <a href="https://x.com/Shubham40662001" target="_blank">X (Twitter)</a>
+            </div>
+            <p class="copy">&copy; 2026 All rights reserved by Shubham.</p>
+        </div>
+    </footer>
+
+    <div id="toast">PASSWORD COPIED TO CLIPBOARD</div>
+
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const display = document.getElementById('pass-display');
+            const slider = document.getElementById('length-slider');
+            const lengthVal = document.getElementById('length-val');
+            const chkUpper = document.getElementById('chk-upper');
+            const chkLower = document.getElementById('chk-lower');
+            const chkNum = document.getElementById('chk-num');
+            const chkSym = document.getElementById('chk-sym');
+            const genBtn = document.getElementById('gen-btn');
+            const copyBtn = document.getElementById('copy-btn');
+            const toast = document.getElementById('toast');
+
+        
+            const chars = {
+                upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+                lower: 'abcdefghijklmnopqrstuvwxyz',
+                num: '0123456789',
+                sym: '!@#$%^&*()_+~`|}{[]:;?><,./-='
+            };
+
+       
+            slider.addEventListener('input', (e) => {
+                lengthVal.textContent = e.target.value;
+            });
+
+   
+            const generatePassword = () => {
+                let length = parseInt(slider.value);
+                let charset = '';
+                
+                if(chkUpper.checked) charset += chars.upper;
+                if(chkLower.checked) charset += chars.lower;
+                if(chkNum.checked) charset += chars.num;
+                if(chkSym.checked) charset += chars.sym;
+
+                if(charset === '') {
+                    display.value = 'SELECT AN OPTION!';
+                    return;
+                }
+
+                let result = '';
+                const values = new Uint32Array(length);
+                window.crypto.getRandomValues(values);
+
+                for (let i = 0; i < length; i++) {
+                    result += charset[values[i] % charset.length];
+                }
+                
+                display.value = result;
+            };
+
+       
+            const copyToClipboard = () => {
+                const text = display.value;
+                if(text === 'SELECT AN OPTION!' || text === 'CLICK_GENERATE') return;
+
+                navigator.clipboard.writeText(text).then(() => {
+                   
+                    toast.className = "show";
+                    setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+                    
+                  
+                    const originalText = copyBtn.innerText;
+                    copyBtn.innerText = "COPIED!";
+                    copyBtn.style.backgroundColor = "var(--c-green)";
+                    setTimeout(() => {
+                        copyBtn.innerText = originalText;
+                        copyBtn.style.backgroundColor = "var(--c-yellow)";
+                    }, 1500);
+                }).catch(err => {
+                    console.error('Failed to copy text: ', err);
+                });
+            };
+
+ 
+            genBtn.addEventListener('click', () => {
+       
+                display.style.transform = "translateX(5px)";
+                setTimeout(()=> display.style.transform = "translateX(0)", 100);
+                generatePassword();
+            });
+
+            copyBtn.addEventListener('click', copyToClipboard);
+
+
+            generatePassword();
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if(target){
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
